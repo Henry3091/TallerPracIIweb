@@ -1,0 +1,118 @@
+<nav class="bg-white dark:bg-gray-900 shadow-md sticky top-0 z-50 relative">
+  <!-- Fondo con imagen y opacidad -->
+  <div
+    class="absolute inset-0 bg-[url('https://i.postimg.cc/52hJfsGZ/Chat-GPT-Image-6-ago-2025-16-25-45.png')] bg-cover bg-center opacity-20"
+  ></div>
+
+  <!-- Contenido de la barra -->
+  <div class="relative max-w-screen-xl mx-auto flex flex-wrap items-center justify-between p-4">
+    <!-- Logo + Nombre -->
+    <a routerLink="/" class="flex items-center space-x-3">
+      <img
+        src="https://i.postimg.cc/52hJfsGZ/Chat-GPT-Image-6-ago-2025-16-25-45.png"
+        class="h-24 w-auto"
+        alt="MAHEN Logo"
+      />
+      <span class="text-xl md:text-2xl font-bold text-gray-800 dark:text-white">
+        MAHEN | Figuras de Colección
+      </span>
+    </a>
+
+    <!-- Botón de menú móvil -->
+    <button
+      (click)="toggleMenu()"
+      type="button"
+      class="md:hidden inline-flex items-center p-2 text-sm text-gray-500 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-gray-200 dark:focus:ring-gray-600"
+      aria-controls="navbar-default"
+      [attr.aria-expanded]="menuOpen"
+    >
+      <span class="sr-only">Abrir menú principal</span>
+      <svg
+        class="w-6 h-6"
+        fill="none"
+        stroke="currentColor"
+        viewBox="0 0 24 24"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="M4 6h16M4 12h16M4 18h16"
+        ></path>
+      </svg>
+    </button>
+
+    <!-- Menú -->
+    <div
+      [class.hidden]="!menuOpen"
+      class="w-full md:block md:w-auto"
+      id="navbar-default"
+    >
+      <ul
+        class="flex flex-col md:flex-row md:items-center md:space-x-6 mt-4 md:mt-0 text-gray-700 dark:text-white"
+      >
+        <li>
+          <a
+            routerLink="/"
+            routerLinkActive="text-blue-600 dark:text-blue-400"
+            class="block py-2 px-3 hover:text-blue-600 dark:hover:text-blue-400 transition"
+            (click)="cerrarMenu()"
+          >
+            Inicio
+          </a>
+        </li>
+        <li>
+          <a
+            routerLink="/productos"
+            routerLinkActive="text-blue-600 dark:text-blue-400"
+            class="block py-2 px-3 hover:text-blue-600 dark:hover:text-blue-400 transition"
+            (click)="cerrarMenu()"
+          >
+            Productos
+          </a>
+        </li>
+        <li>
+          <a
+            routerLink="/carrito"
+            routerLinkActive="text-blue-600 dark:text-blue-400"
+            class="block py-2 px-3 hover:text-blue-600 dark:hover:text-blue-400 transition"
+            (click)="cerrarMenu()"
+          >
+            Carrito
+          </a>
+        </li>
+        <li>
+          <a
+            routerLink="/nosotros"
+            routerLinkActive="text-blue-600 dark:text-blue-400"
+            class="block py-2 px-3 hover:text-blue-600 dark:hover:text-blue-400 transition"
+            (click)="cerrarMenu()"
+          >
+            Nosotros
+          </a>
+        </li>
+        <li>
+          <a
+            routerLink="/contacto"
+            routerLinkActive="text-blue-600 dark:text-blue-400"
+            class="block py-2 px-3 hover:text-blue-600 dark:hover:text-blue-400 transition"
+            (click)="cerrarMenu()"
+          >
+            Contacto
+            </a>
+        </li>
+        <li>
+          <a
+            routerLink="/suscripcion"
+            routerLinkActive="text-blue-600 dark:text-blue-400"
+            class="block py-2 px-3 hover:text-blue-600 dark:hover:text-blue-400 transition"
+            (click)="cerrarMenu()"
+          >
+            Suscripcion
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>

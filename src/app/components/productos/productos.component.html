@@ -1,0 +1,45 @@
+<!-- Formulario para agregar/editar producto -->
+<h2>{{ productoEnEdicion ? 'Editar producto' : 'Agregar nuevo producto' }}</h2>
+<form (ngSubmit)="crearProducto()">
+  <input [(ngModel)]="nuevoProducto.nombre" name="nombre" placeholder="Nombre" required>
+  <input [(ngModel)]="nuevoProducto.descripcion" name="descripcion" placeholder="Descripción" required>
+  <input type="number" [(ngModel)]="nuevoProducto.precio" name="precio" placeholder="Precio" required>
+  <input [(ngModel)]="nuevoProducto.imagen" name="imagen" placeholder="URL de imagen" required>
+  <button type="submit">{{ productoEnEdicion ? 'Actualizar' : 'Agregar' }}</button>
+</form>
+
+<hr>
+
+<!-- Lista de productos -->
+<h2>Lista de productos</h2>
+<div class="galeria">
+  <div *ngFor="let producto of productos" class="card">
+    <img [src]="producto.imagen" alt="{{ producto.nombre }}">
+    <h3>{{ producto.nombre }}</h3>
+    <p>{{ producto.descripcion }}</p>
+    <p><strong>${{ producto.precio }}</strong></p>
+    <button (click)="editarProducto(producto)">Editar</button>
+    <button (click)="eliminarProducto(producto.id!)">Eliminar</button>
+
+    <div class="carrito-control">
+      <button 
+        *ngIf="cantidadEnCarrito(producto) > 0" 
+        (click)="decrementar(producto)" 
+        class="btn-rojo">-</button>
+
+      <span *ngIf="cantidadEnCarrito(producto) > 0" class="cantidad">{{ cantidadEnCarrito(producto) }}</span>
+
+      <button (click)="agregarAlCarrito(producto)" class="btn-azul">
+        <svg xmlns="http://www.w3.org/2000/svg" class="icono-carrito" fill="none" viewBox="0 0 24 24" stroke="currentColor" width="20" height="20">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13l-1.6 8h13.2M7 13l-1.6 8M16 16a2 2 0 11-4 0 2 2 0 014 0z" />
+        </svg>
+        <span>Agregar</span>
+      </button>
+
+      <button 
+        *ngIf="cantidadEnCarrito(producto) > 0" 
+        (click)="incrementar(producto)" 
+        class="btn-verde">+</button>
+    </div>
+  </div>
+</div>

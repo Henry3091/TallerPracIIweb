@@ -1,0 +1,37 @@
+<!-- Botón carrito con contador -->
+<button class="relative p-2" aria-label="Mostrar carrito">
+  <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-gray-700" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+      d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13l-1.6 8h13.2M7 13l-1.6 8M16 16a2 2 0 11-4 0 2 2 0 014 0z"/>
+  </svg>
+
+  <span
+    *ngIf="cantidadTotal() > 0"
+    class="absolute top-0 right-0 bg-red-600 text-white rounded-full text-xs w-5 h-5 flex items-center justify-center">
+    {{ cantidadTotal() }}
+  </span>
+</button>
+
+<!-- Lista de productos en carrito -->
+<div *ngIf="carrito.length > 0; else vacio">
+  <div *ngFor="let item of carrito" class="flex items-center justify-between py-2 border-b">
+    <div>
+      {{ item.producto.nombre }} (x{{ item.cantidad }})
+    </div>
+    <div class="flex items-center space-x-2">
+      <button (click)="decrementarCantidad(item)" class="bg-red-500 text-white px-2 rounded">-</button>
+      <button (click)="incrementarCantidad(item)" class="bg-green-500 text-white px-2 rounded">+</button>
+      <span>${{ (item.producto.precio * item.cantidad).toFixed(2) }}</span>
+    </div>
+  </div>
+  <p class="font-bold mt-2">Subtotal: ${{ subtotal().toFixed(2) }}</p>
+</div>
+
+<ng-template #vacio>
+  <p>El carrito está vacío.</p>
+</ng-template>
+
+<!-- Mostrar factura previa -->
+<app-factura></app-factura>
+
+

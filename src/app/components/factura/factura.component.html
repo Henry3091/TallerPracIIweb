@@ -1,0 +1,17 @@
+<h2>Factura previa</h2>
+
+<div *ngIf="carrito.length === 0">
+  <p>No hay productos en el carrito.</p>
+</div>
+
+<div *ngIf="carrito.length > 0">
+  <ul>
+    <li *ngFor="let item of carrito">
+      {{ item.producto.nombre }} - Cantidad: {{ item.cantidad }} - Precio unitario: ${{ item.producto.precio }} - Subtotal: ${{ (item.producto.precio * item.cantidad) | number:'1.2-2' }}
+    </li>
+  </ul>
+
+  <p><strong>Total parcial:</strong> ${{ totalParcial() | number:'1.2-2' }}</p>
+  <p><strong>IVA (15%):</strong> ${{ calcularIva() | number:'1.2-2' }}</p>
+  <p><strong>Total final a pagar:</strong> ${{ totalFinal() | number:'1.2-2' }}</p>
+</div>
